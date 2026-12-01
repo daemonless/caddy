@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T09:40:00Z",
+  "generated": "2026-12-01T09:02:13Z",
   "image": "caddy",
   "tags": {
     "latest-amd64": {
@@ -3248,9 +3248,9 @@
       }
     },
     "pkg-latest-amd64": {
-      "app_version": "2.11.9_1",
+      "app_version": "2.11.9_2",
       "arch": "amd64",
-      "generated": "2026-11-30T09:39:23Z",
+      "generated": "2026-12-01T09:01:34Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3504,7 +3504,7 @@
               "APACHE20"
             ],
             "name": "caddy",
-            "version": "2.11.9_1"
+            "version": "2.11.9_2"
           },
           {
             "licenses": [
@@ -3532,14 +3532,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.3"
+            "version": "2.9.4"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "pkg-slim",
-            "version": "0.1.2"
+            "version": "0.1.3"
           }
         ],
         "go": [
