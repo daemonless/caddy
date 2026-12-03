@@ -18,15 +18,8 @@ Fast, multi-platform web server and reverse proxy with automatic HTTPS, written 
 | **Source** | [https://github.com/caddyserver/caddy](https://github.com/caddyserver/caddy) |
 | **Website** | [https://caddyserver.com](https://caddyserver.com) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | Official upstream Caddy FreeBSD binary (auto-tracks latest release). | Most users — recommended. |
-| `latest-rfc2136` | Official upstream Caddy FreeBSD binary (auto-tracks latest release). Contains the caddy-dns/rfc2136 plugin. | Alternative build. |
-| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
-
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -113,6 +106,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Caddy** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install caddy
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -157,6 +158,14 @@ Open `http://<server>:80` from another machine (the server's own browser can't u
 | `80` | TCP | HTTP |
 | `443` | TCP | HTTPS (TCP + UDP/HTTP-3) |
 | `443` | UDP | HTTPS (TCP + UDP/HTTP-3) |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | Official upstream Caddy FreeBSD binary (auto-tracks latest release). | Most users — recommended. |
+| `latest-rfc2136` | Official upstream Caddy FreeBSD binary (auto-tracks latest release). Contains the caddy-dns/rfc2136 plugin. | Alternative build. |
+| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64, aarch64
 **User:** `root` — the service process stays root by design, not dropped to `bsd`
