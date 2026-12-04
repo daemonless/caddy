@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-03T10:34:14Z",
+  "generated": "2026-12-04T11:01:00Z",
   "image": "caddy",
   "tags": {
     "latest-aarch64": {
       "app_version": "v2.11.9",
       "arch": "aarch64",
-      "generated": "2026-12-03T10:30:17Z",
+      "generated": "2026-12-04T10:57:06Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1061,7 +1061,7 @@
     "latest-rfc2136-aarch64": {
       "app_version": "v2.11.9",
       "arch": "aarch64",
-      "generated": "2026-12-03T10:30:22Z",
+      "generated": "2026-12-04T10:57:10Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -2127,7 +2127,7 @@
     "pkg-aarch64": {
       "app_version": "2.11.9_1",
       "arch": "aarch64",
-      "generated": "2026-12-03T10:30:26Z",
+      "generated": "2026-12-04T10:57:14Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3248,9 +3248,9 @@
       }
     },
     "pkg-latest-aarch64": {
-      "app_version": "2.11.9_1",
+      "app_version": "2.11.9_2",
       "arch": "aarch64",
-      "generated": "2026-12-03T10:30:30Z",
+      "generated": "2026-12-04T10:57:18Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3504,7 +3504,7 @@
               "APACHE20"
             ],
             "name": "caddy",
-            "version": "2.11.9_1"
+            "version": "2.11.9_2"
           },
           {
             "licenses": [
@@ -3532,7 +3532,7 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.3"
+            "version": "2.9.4"
           },
           {
             "licenses": [
