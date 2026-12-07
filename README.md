@@ -37,9 +37,16 @@ the cached binary with no network call, and offline image upgrades fall back
 to the existing cached binary if the plugin list is unchanged. Unset
 `CADDY_PLUGINS` to revert to the baked-in binary.
 
-For air-gapped, checksum-verified, or strictly pinned builds, build a custom
-image with `xcaddy` in a multi-stage `Containerfile` and copy the resulting
-binary to `/usr/local/bin/caddy`.
+For air-gapped, checksum-verified, private-module, or strictly pinned
+builds, use the `:builder` variant in a multi-stage `Containerfile`:
+
+```dockerfile
+FROM ghcr.io/daemonless/caddy:builder AS builder
+RUN xcaddy build --with github.com/caddy-dns/cloudflare --output /usr/local/bin/caddy
+
+FROM ghcr.io/daemonless/caddy:latest
+COPY --from=builder /usr/local/bin/caddy /usr/local/bin/caddy
+```
 
 ## Prerequisites
 
@@ -191,6 +198,7 @@ Open `http://<server>:80` from another machine (the server's own browser can't u
 | `latest-rfc2136` | Official upstream Caddy FreeBSD binary (auto-tracks latest release). Contains the caddy-dns/rfc2136 plugin. | Alternative build. |
 | `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
 | `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+| `builder` | FreeBSD build-stage image with Go, xcaddy, and git-lite for compiling custom Caddy binaries. | Alternative build. |
 
 **Architectures:** amd64, aarch64
 **User:** `root` — the service process stays root by design, not dropped to `bsd`

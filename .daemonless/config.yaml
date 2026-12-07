@@ -22,6 +22,9 @@ build:
       containerfile: Containerfile.pkg
       args:
         BASE_VERSION: "15.1-latest"
+    - tag: builder
+      containerfile: Containerfile.builder
+      tag_desc: "FreeBSD build-stage image with Go, xcaddy, and git-lite for compiling custom Caddy binaries."
 
 cit:
   mode: health

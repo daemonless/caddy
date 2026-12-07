@@ -47,9 +47,16 @@ x-daemonless:
     to the existing cached binary if the plugin list is unchanged. Unset
     `CADDY_PLUGINS` to revert to the baked-in binary.
 
-    For air-gapped, checksum-verified, or strictly pinned builds, build a custom
-    image with `xcaddy` in a multi-stage `Containerfile` and copy the resulting
-    binary to `/usr/local/bin/caddy`.
+    For air-gapped, checksum-verified, private-module, or strictly pinned
+    builds, use the `:builder` variant in a multi-stage `Containerfile`:
+
+    ```dockerfile
+    FROM ghcr.io/daemonless/caddy:builder AS builder
+    RUN xcaddy build --with github.com/caddy-dns/cloudflare --output /usr/local/bin/caddy
+
+    FROM ghcr.io/daemonless/caddy:latest
+    COPY --from=builder /usr/local/bin/caddy /usr/local/bin/caddy
+    ```
 
 services:
   caddy:
