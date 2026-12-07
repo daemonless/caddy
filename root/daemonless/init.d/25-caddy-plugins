@@ -1,0 +1,103 @@
+#!/bin/sh
+# Optional on-the-fly Caddy plugin builder via caddyserver.com download API.
+# Caches the resulting FreeBSD binary in /data/bin/caddy keyed by base Caddy
+# version, arch, and sorted plugin list so restarts are instant and offline-safe.
+
+set -eu
+
+ACTIVE_MARKER="/run/caddy-plugins.active"
+rm -f "$ACTIVE_MARKER"
+
+if [ -z "${CADDY_PLUGINS:-}" ]; then
+    exit 0
+fi
+
+case "$(uname -m)" in
+    amd64|x86_64) ARCH="amd64" ;;
+    arm64|aarch64) ARCH="arm64" ;;
+    *)
+        echo "[caddy-plugins] ERROR: unsupported architecture '$(uname -m)'" >&2
+        exit 1
+        ;;
+esac
+
+# Normalize comma/whitespace-separated plugins into a deterministic sorted list
+PLUGINS=$(printf '%s\n' "$CADDY_PLUGINS" | tr ', \t' '\n' | sed '/^$/d' | LC_ALL=C sort -u)
+if [ -z "$PLUGINS" ]; then
+    exit 0
+fi
+
+# Validate module paths (no globs, query separators, or shell metacharacters)
+set -f
+URL="https://caddyserver.com/api/download?os=freebsd&arch=${ARCH}"
+for mod in $PLUGINS; do
+    if ! printf '%s\n' "$mod" | grep -Eq '^[A-Za-z0-9._~/@+-]+$'; then
+        echo "[caddy-plugins] ERROR: invalid plugin module path '${mod}'" >&2
+        exit 1
+    fi
+    URL="${URL}&p=${mod}"
+done
+set +f
+
+BASE_VER=""
+if [ -r /app/version ]; then
+    BASE_VER=$(tr -d '[:space:]' < /app/version)
+fi
+BASE_VER="${BASE_VER:-unknown}"
+
+PLUGINS_CSV=$(printf '%s\n' "$PLUGINS" | paste -sd ',' -)
+ARCH_PLUGINS="${ARCH}|${PLUGINS_CSV}"
+CACHE_KEY="${BASE_VER}|${ARCH_PLUGINS}"
+
+BIN_DIR="/data/bin"
+BIN_PATH="${BIN_DIR}/caddy"
+KEY_PATH="${BIN_DIR}/.caddy-plugins.key"
+TMP_PATH="${BIN_DIR}/caddy.tmp"
+
+mkdir -p "$BIN_DIR"
+
+OLD_KEY=""
+if [ -f "$KEY_PATH" ]; then
+    OLD_KEY=$(cat "$KEY_PATH" 2>/dev/null || true)
+fi
+
+if [ -x "$BIN_PATH" ] && [ "$OLD_KEY" = "$CACHE_KEY" ]; then
+    if [ "$(id -u)" -eq 0 ]; then
+        chown -R root:wheel "$BIN_DIR"
+    fi
+    : > "$ACTIVE_MARKER"
+    echo "[caddy-plugins] Using cached custom Caddy binary (${PLUGINS_CSV})"
+    exit 0
+fi
+
+echo "[caddy-plugins] Fetching custom FreeBSD/${ARCH} Caddy binary with: ${PLUGINS_CSV}"
+rm -f "$TMP_PATH"
+if ! fetch -T 180 -o "$TMP_PATH" "$URL"; then
+    rm -f "$TMP_PATH"
+    # If an image upgrade happened while offline, keep a working cached binary for the same plugins
+    if [ -x "$BIN_PATH" ] && [ "${OLD_KEY#*|}" = "$ARCH_PLUGINS" ]; then
+        echo "[caddy-plugins] WARNING: download failed; keeping previously cached binary for ${PLUGINS_CSV}" >&2
+        if [ "$(id -u)" -eq 0 ]; then
+            chown -R root:wheel "$BIN_DIR"
+        fi
+        : > "$ACTIVE_MARKER"
+        exit 0
+    fi
+    echo "[caddy-plugins] ERROR: failed to download custom Caddy binary from caddyserver.com" >&2
+    exit 1
+fi
+
+chmod 0755 "$TMP_PATH"
+if ! VER=$("$TMP_PATH" version 2>/dev/null); then
+    rm -f "$TMP_PATH"
+    echo "[caddy-plugins] ERROR: could not execute downloaded binary (check plugin names and ensure /data is not mounted noexec)" >&2
+    exit 1
+fi
+
+mv "$TMP_PATH" "$BIN_PATH"
+printf '%s\n' "$CACHE_KEY" > "$KEY_PATH"
+if [ "$(id -u)" -eq 0 ]; then
+    chown -R root:wheel "$BIN_DIR"
+fi
+: > "$ACTIVE_MARKER"
+echo "[caddy-plugins] Installed custom Caddy (${VER}) to ${BIN_PATH}"

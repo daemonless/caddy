@@ -2,4 +2,10 @@
 # Run as root to bind to ports 80/443
 export XDG_CONFIG_HOME=/config
 export XDG_DATA_HOME=/data
-exec /usr/local/bin/caddy run --config /config/Caddyfile --adapter caddyfile 2>&1
+
+CADDY_BIN="/usr/local/bin/caddy"
+if [ -f /run/caddy-plugins.active ] && [ -x /data/bin/caddy ]; then
+    CADDY_BIN="/data/bin/caddy"
+fi
+
+exec "$CADDY_BIN" run --config /config/Caddyfile --adapter caddyfile 2>&1

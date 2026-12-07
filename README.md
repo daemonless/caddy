@@ -18,6 +18,29 @@ Fast, multi-platform web server and reverse proxy with automatic HTTPS, written 
 | **Source** | [https://github.com/caddyserver/caddy](https://github.com/caddyserver/caddy) |
 | **Website** | [https://caddyserver.com](https://caddyserver.com) |
 
+## Custom plugins on the fly (`CADDY_PLUGINS`)
+
+Set `CADDY_PLUGINS` to a comma- or space-separated list of Caddy module paths
+(with optional `@version` pins), for example:
+
+```yaml
+environment:
+  - CADDY_PLUGINS=github.com/caddy-dns/cloudflare,github.com/mholt/caddy-webdav
+```
+
+On first start (or when the plugin list or image version changes), the
+container downloads a FreeBSD binary built against the latest Caddy release
+from `caddyserver.com/api/download` over TLS and caches it at
+`/data/bin/caddy` (which replaces any pre-baked plugins such as
+`latest-rfc2136` unless listed in `CADDY_PLUGINS`). Subsequent restarts use
+the cached binary with no network call, and offline image upgrades fall back
+to the existing cached binary if the plugin list is unchanged. Unset
+`CADDY_PLUGINS` to revert to the baked-in binary.
+
+For air-gapped, checksum-verified, or strictly pinned builds, build a custom
+image with `xcaddy` in a multi-stage `Containerfile` and copy the resulting
+binary to `/usr/local/bin/caddy`.
+
 ## Prerequisites
 
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
@@ -33,6 +56,7 @@ services:
     container_name: caddy
     environment:
       - TZ=UTC  # Timezone for the container
+      # - CADDY_PLUGINS=  # Optional comma- or space-separated Caddy plugin module paths downloaded on first start via caddyserver.com and cached in /data/bin/caddy
     volumes:
       - "/containers/caddy:/config"
       - "/containers/caddy/data:/data"
@@ -143,13 +167,14 @@ Open `http://<server>:80` from another machine (the server's own browser can't u
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `TZ` | `UTC` | Timezone for the container |
+| `CADDY_PLUGINS` | `` | Optional comma- or space-separated Caddy plugin module paths downloaded on first start via caddyserver.com and cached in /data/bin/caddy |
 
 ### Volumes
 
 | Path | Description |
 |------|-------------|
 | `/config` | Configuration directory (Caddyfile) |
-| `/data` | Persistent data (ACME certificates, OCSP staples) |
+| `/data` | Persistent data (ACME certificates, OCSP staples, cached custom plugin binary) |
 
 ### Ports
 

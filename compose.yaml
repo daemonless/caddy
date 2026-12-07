@@ -16,12 +16,40 @@ x-daemonless:
   docs:
     env:
       TZ: "Timezone for the container"
+      CADDY_PLUGINS:
+        desc: "Optional comma- or space-separated Caddy plugin module paths downloaded on first start via caddyserver.com and cached in /data/bin/caddy"
+        level: options
+        optional: true
     volumes:
       /config: "Configuration directory (Caddyfile)"
-      /data: "Persistent data (ACME certificates, OCSP staples)"
+      /data: "Persistent data (ACME certificates, OCSP staples, cached custom plugin binary)"
     ports:
       80: "HTTP"
       443: "HTTPS (TCP + UDP/HTTP-3)"
+
+  notes: |
+    ## Custom plugins on the fly (`CADDY_PLUGINS`)
+
+    Set `CADDY_PLUGINS` to a comma- or space-separated list of Caddy module paths
+    (with optional `@version` pins), for example:
+
+    ```yaml
+    environment:
+      - CADDY_PLUGINS=github.com/caddy-dns/cloudflare,github.com/mholt/caddy-webdav
+    ```
+
+    On first start (or when the plugin list or image version changes), the
+    container downloads a FreeBSD binary built against the latest Caddy release
+    from `caddyserver.com/api/download` over TLS and caches it at
+    `/data/bin/caddy` (which replaces any pre-baked plugins such as
+    `latest-rfc2136` unless listed in `CADDY_PLUGINS`). Subsequent restarts use
+    the cached binary with no network call, and offline image upgrades fall back
+    to the existing cached binary if the plugin list is unchanged. Unset
+    `CADDY_PLUGINS` to revert to the baked-in binary.
+
+    For air-gapped, checksum-verified, or strictly pinned builds, build a custom
+    image with `xcaddy` in a multi-stage `Containerfile` and copy the resulting
+    binary to `/usr/local/bin/caddy`.
 
 services:
   caddy:
