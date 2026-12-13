@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T17:18:37Z",
+  "generated": "2026-12-13T22:43:53Z",
   "image": "caddy",
   "tags": {
     "builder-amd64": {
@@ -4515,9 +4515,9 @@
       }
     },
     "pkg-latest-amd64": {
-      "app_version": "2.11.9_2",
+      "app_version": "2.11.9_3",
       "arch": "amd64",
-      "generated": "2026-12-07T12:29:03Z",
+      "generated": "2026-12-13T22:43:26Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -4764,14 +4764,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "caddy",
-            "version": "2.11.9_2"
+            "version": "2.11.9_3"
           },
           {
             "licenses": [
@@ -5613,7 +5613,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.27.4"
+            "version": "v1.27.5"
           }
         ],
         "java": [],
