@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T22:43:53Z",
+  "generated": "2026-12-14T17:12:58Z",
   "image": "caddy",
   "tags": {
     "builder-amd64": {
-      "app_version": "0.4.7_5",
+      "app_version": "0.4.7_6",
       "arch": "amd64",
-      "generated": "2026-12-07T12:28:37Z",
+      "generated": "2026-12-14T17:12:00Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -259,21 +259,21 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "caddy",
-            "version": "2.11.9_2"
+            "version": "2.11.9_3"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -316,7 +316,7 @@
               "BSD3CLAUSE"
             ],
             "name": "go126",
-            "version": "1.26.11"
+            "version": "1.26.12"
           },
           {
             "licenses": [
@@ -410,7 +410,7 @@
               "APACHE20"
             ],
             "name": "xcaddy",
-            "version": "0.4.7_5"
+            "version": "0.4.7_6"
           },
           {
             "licenses": [
@@ -1245,7 +1245,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.26.11"
+            "version": "v1.26.12"
           }
         ],
         "java": [],
@@ -1272,7 +1272,7 @@
     "latest-amd64": {
       "app_version": "v2.11.9",
       "arch": "amd64",
-      "generated": "2026-12-07T12:28:14Z",
+      "generated": "2026-12-14T17:11:09Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1519,7 +1519,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -2328,7 +2328,7 @@
     "latest-rfc2136-amd64": {
       "app_version": "v2.11.9",
       "arch": "amd64",
-      "generated": "2026-12-07T12:28:35Z",
+      "generated": "2026-12-14T17:11:36Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -2575,7 +2575,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -3394,7 +3394,7 @@
     "pkg-amd64": {
       "app_version": "2.11.9_3",
       "arch": "amd64",
-      "generated": "2026-12-11T17:18:00Z",
+      "generated": "2026-12-14T17:11:21Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -4517,7 +4517,7 @@
     "pkg-latest-amd64": {
       "app_version": "2.11.9_3",
       "arch": "amd64",
-      "generated": "2026-12-13T22:43:26Z",
+      "generated": "2026-12-14T17:12:22Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
