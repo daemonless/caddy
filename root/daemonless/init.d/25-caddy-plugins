@@ -5,7 +5,8 @@
 
 set -eu
 
-ACTIVE_MARKER="/run/caddy-plugins.active"
+ACTIVE_MARKER="/var/run/caddy-plugins.active"
+mkdir -p /var/run
 rm -f "$ACTIVE_MARKER"
 
 if [ -z "${CADDY_PLUGINS:-}" ]; then

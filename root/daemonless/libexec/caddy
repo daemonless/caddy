@@ -4,7 +4,7 @@ export XDG_CONFIG_HOME=/config
 export XDG_DATA_HOME=/data
 
 CADDY_BIN="/usr/local/bin/caddy"
-if [ -f /run/caddy-plugins.active ] && [ -x /data/bin/caddy ]; then
+if [ -f /var/run/caddy-plugins.active ] && [ -x /data/bin/caddy ]; then
     CADDY_BIN="/data/bin/caddy"
 fi
 
