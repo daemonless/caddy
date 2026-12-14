@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T23:58:21Z",
+  "generated": "2026-12-14T18:10:58Z",
   "image": "caddy",
   "tags": {
     "builder-aarch64": {
       "app_version": "0.4.7_5",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:53:51Z",
+      "generated": "2026-12-14T18:05:50Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1280,7 +1280,7 @@
     "latest-aarch64": {
       "app_version": "v2.11.9",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:53:33Z",
+      "generated": "2026-12-14T18:05:32Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -2336,7 +2336,7 @@
     "latest-rfc2136-aarch64": {
       "app_version": "v2.11.9",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:53:37Z",
+      "generated": "2026-12-14T18:05:36Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3402,7 +3402,7 @@
     "pkg-aarch64": {
       "app_version": "2.11.9_2",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:53:41Z",
+      "generated": "2026-12-14T18:05:41Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -4525,7 +4525,7 @@
     "pkg-latest-aarch64": {
       "app_version": "2.11.9_2",
       "arch": "aarch64",
-      "generated": "2026-12-13T23:53:47Z",
+      "generated": "2026-12-14T18:05:45Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
