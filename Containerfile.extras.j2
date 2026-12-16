@@ -64,6 +64,7 @@ COPY root/ /
 RUN chmod +x /daemonless/libexec/caddy /daemonless/init.d/*
 
 ENV DAEMONLESS_USER=root
+ENV PATH="/usr/local/daemonless/bin:/data/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 CMD ["/daemonless/libexec/caddy"]
 
 # Expose (443/udp = HTTP/3; 2019 = admin API, localhost only)
