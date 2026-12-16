@@ -6,10 +6,37 @@
 set -eu
 
 ACTIVE_MARKER="/var/run/caddy-plugins.active"
+BIN_DIR="/data/bin"
+BIN_PATH="${BIN_DIR}/caddy"
+KEY_PATH="${BIN_DIR}/.caddy-plugins.key"
+TMP_PATH="${BIN_DIR}/caddy.tmp"
+SYS_BIN="/usr/local/bin/caddy"
+SYS_BAK="/usr/local/bin/caddy.dist"
+
+activate_custom_binary() {
+    chmod 0755 "$BIN_DIR"
+    if [ "$(id -u)" -eq 0 ]; then
+        chown -R root:wheel "$BIN_DIR"
+    fi
+    if [ -x "$SYS_BIN" ] && [ ! -L "$SYS_BIN" ]; then
+        mv -f "$SYS_BIN" "$SYS_BAK"
+    fi
+    ln -sf "$BIN_PATH" "$SYS_BIN"
+    : > "$ACTIVE_MARKER"
+}
+
+deactivate_custom_binary() {
+    rm -f "$BIN_PATH" "$KEY_PATH" 2>/dev/null || true
+    if [ -L "$SYS_BIN" ] && [ -x "$SYS_BAK" ]; then
+        mv -f "$SYS_BAK" "$SYS_BIN"
+    fi
+}
+
 mkdir -p /var/run
 rm -f "$ACTIVE_MARKER"
 
 if [ -z "${CADDY_PLUGINS:-}" ]; then
+    deactivate_custom_binary
     exit 0
 fi
 
@@ -25,6 +52,7 @@ esac
 # Normalize comma/whitespace-separated plugins into a deterministic sorted list
 PLUGINS=$(printf '%s\n' "$CADDY_PLUGINS" | tr ', \t' '\n' | sed '/^$/d' | LC_ALL=C sort -u)
 if [ -z "$PLUGINS" ]; then
+    deactivate_custom_binary
     exit 0
 fi
 
@@ -50,11 +78,6 @@ PLUGINS_CSV=$(printf '%s\n' "$PLUGINS" | paste -sd ',' -)
 ARCH_PLUGINS="${ARCH}|${PLUGINS_CSV}"
 CACHE_KEY="${BASE_VER}|${ARCH_PLUGINS}"
 
-BIN_DIR="/data/bin"
-BIN_PATH="${BIN_DIR}/caddy"
-KEY_PATH="${BIN_DIR}/.caddy-plugins.key"
-TMP_PATH="${BIN_DIR}/caddy.tmp"
-
 mkdir -p "$BIN_DIR"
 
 OLD_KEY=""
@@ -63,10 +86,7 @@ if [ -f "$KEY_PATH" ]; then
 fi
 
 if [ -x "$BIN_PATH" ] && [ "$OLD_KEY" = "$CACHE_KEY" ]; then
-    if [ "$(id -u)" -eq 0 ]; then
-        chown -R root:wheel "$BIN_DIR"
-    fi
-    : > "$ACTIVE_MARKER"
+    activate_custom_binary
     echo "[caddy-plugins] Using cached custom Caddy binary (${PLUGINS_CSV})"
     exit 0
 fi
@@ -78,10 +98,7 @@ if ! fetch -T 180 -o "$TMP_PATH" "$URL"; then
     # If an image upgrade happened while offline, keep a working cached binary for the same plugins
     if [ -x "$BIN_PATH" ] && [ "${OLD_KEY#*|}" = "$ARCH_PLUGINS" ]; then
         echo "[caddy-plugins] WARNING: download failed; keeping previously cached binary for ${PLUGINS_CSV}" >&2
-        if [ "$(id -u)" -eq 0 ]; then
-            chown -R root:wheel "$BIN_DIR"
-        fi
-        : > "$ACTIVE_MARKER"
+        activate_custom_binary
         exit 0
     fi
     echo "[caddy-plugins] ERROR: failed to download custom Caddy binary from caddyserver.com" >&2
@@ -97,8 +114,5 @@ fi
 
 mv "$TMP_PATH" "$BIN_PATH"
 printf '%s\n' "$CACHE_KEY" > "$KEY_PATH"
-if [ "$(id -u)" -eq 0 ]; then
-    chown -R root:wheel "$BIN_DIR"
-fi
-: > "$ACTIVE_MARKER"
+activate_custom_binary
 echo "[caddy-plugins] Installed custom Caddy (${VER}) to ${BIN_PATH}"
