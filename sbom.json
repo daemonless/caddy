@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-14T17:12:58Z",
+  "generated": "2026-12-16T00:47:01Z",
   "image": "caddy",
   "tags": {
     "builder-amd64": {
       "app_version": "0.4.7_6",
       "arch": "amd64",
-      "generated": "2026-12-14T17:12:00Z",
+      "generated": "2026-12-16T00:39:27Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1272,7 +1272,7 @@
     "latest-amd64": {
       "app_version": "v2.11.9",
       "arch": "amd64",
-      "generated": "2026-12-14T17:11:09Z",
+      "generated": "2026-12-16T00:40:23Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -2328,7 +2328,7 @@
     "latest-rfc2136-amd64": {
       "app_version": "v2.11.9",
       "arch": "amd64",
-      "generated": "2026-12-14T17:11:36Z",
+      "generated": "2026-12-16T00:39:49Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3367,7 +3367,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.26.4"
+            "version": "v1.27.5"
           }
         ],
         "java": [],
@@ -3394,7 +3394,7 @@
     "pkg-amd64": {
       "app_version": "2.11.9_3",
       "arch": "amd64",
-      "generated": "2026-12-14T17:11:21Z",
+      "generated": "2026-12-16T00:40:42Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -4517,7 +4517,7 @@
     "pkg-latest-amd64": {
       "app_version": "2.11.9_3",
       "arch": "amd64",
-      "generated": "2026-12-14T17:12:22Z",
+      "generated": "2026-12-16T00:45:33Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
