@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-16T11:03:06Z",
+  "generated": "2026-12-19T09:34:40Z",
   "image": "caddy",
   "tags": {
     "builder-aarch64": {
       "app_version": "0.4.7_6",
       "arch": "aarch64",
-      "generated": "2026-12-16T10:57:13Z",
+      "generated": "2026-12-19T09:30:24Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1280,7 +1280,7 @@
     "latest-aarch64": {
       "app_version": "v2.11.9",
       "arch": "aarch64",
-      "generated": "2026-12-16T10:56:56Z",
+      "generated": "2026-12-19T09:30:04Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -2336,7 +2336,7 @@
     "latest-rfc2136-aarch64": {
       "app_version": "v2.11.9",
       "arch": "aarch64",
-      "generated": "2026-12-16T10:57:00Z",
+      "generated": "2026-12-19T09:30:09Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3402,7 +3402,7 @@
     "pkg-aarch64": {
       "app_version": "2.11.9_3",
       "arch": "aarch64",
-      "generated": "2026-12-16T10:57:04Z",
+      "generated": "2026-12-19T09:30:14Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -4523,9 +4523,9 @@
       }
     },
     "pkg-latest-aarch64": {
-      "app_version": "2.11.9_2",
+      "app_version": "2.11.9_3",
       "arch": "aarch64",
-      "generated": "2026-12-16T10:57:08Z",
+      "generated": "2026-12-19T09:30:19Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -4772,14 +4772,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "caddy",
-            "version": "2.11.9_2"
+            "version": "2.11.9_3"
           },
           {
             "licenses": [
@@ -5621,7 +5621,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.27.4"
+            "version": "v1.27.5"
           }
         ],
         "java": [],
