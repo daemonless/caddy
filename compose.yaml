@@ -3,7 +3,7 @@ name: caddy
 x-daemonless:
   title: "Caddy"
   icon: ":simple-caddy:"
-  category: "Network"
+  category: "Networking"
   description: "Fast, multi-platform web server and reverse proxy with automatic HTTPS, written in Go."
   upstream_url: "https://github.com/caddyserver/caddy"
   web_url: "https://caddyserver.com"
